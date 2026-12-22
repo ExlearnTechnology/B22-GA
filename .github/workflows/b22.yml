@@ -1,11 +1,24 @@
 name: Myfirst workflow
 
-on: workflow_dispatch
-
+on: 
+  push:
+    branches: [ main ]
+  
 jobs:
   Addition:
     runs-on: ubuntu-latest
     steps:
       - name: Adding two Numbers
         run: expr 5 + 10
+
+      - name: Adding two Numbers
+        run: expr 100 + 200
+
+
+    
+  Subtraction:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Subtracting two Numbers
+        run: expr 10 - 5
     
