@@ -14,9 +14,11 @@ jobs:
             git clone https://github.com/ExlearnTechnology/B22-GA.git
             cd B22-GA
 
-      - name: docker version
+      - name: create docker image
         run: |
-            docker --version
+            docker build -t my-image .
+            docker images
+            docker ps 
 
       
   
