@@ -1,22 +1,15 @@
 name: Myfirst workflow
 
-on: 
-  push:
-    branches: [ main ]
+on: workflow_dispatch
   
 jobs:
-  Addition:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Adding two Numbers
-        run: expr 5 + 10
+      - name: git clone
+        run: git clone https://github.com/ExlearnTechnology/B22-GA.git
 
-      - name: Adding two Numbers
-        run: expr 100 + 200
-
-  Subtraction:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Subtracting two Numbers
-        run: expr 10 - 5
+      - name: verify git clone
+        run: ls -la B22-GA
+  
     
