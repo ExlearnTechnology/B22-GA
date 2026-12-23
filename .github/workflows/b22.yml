@@ -14,8 +14,6 @@ jobs:
       - name: Adding two Numbers
         run: expr 100 + 200
 
-
-    
   Subtraction:
     runs-on: ubuntu-latest
     steps:
