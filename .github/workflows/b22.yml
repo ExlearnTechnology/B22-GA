@@ -7,27 +7,37 @@ on:
   
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
-      - name: code checkout
-        uses: actions/checkout@v3
+      - name: create file
+        run: |
+          echo "Hello World" > hello.txt
+          cat hello.txt 
 
-      - name: aws credentials
-        uses: aws-actions/configure-aws-credentials@v2
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ap-south-1
+      
 
-      - name: login to Amazon ECR
-        uses: aws-actions/amazon-ecr-login@v2
+      # - name: aws credentials
+      #   uses: aws-actions/configure-aws-credentials@v2
+      #   with:
+      #     aws-access-key-id: ${{ secrets.ACCESS_KEY }}
+      #     aws-secret-access-key: ${{ secrets.SECRET_KEY }}
+      #     aws-region: ap-south-1
+  
+      # - name: login to bank account
+      #   run: |
+      #     username: ${{ vars.USERNAME}}
+      #     password: ${{ secrets.BANK_PASSWORD}}
 
-      - name: docker build and push
-        uses: docker/build-push-action@v4
-        with:
-          context: .
-          push: true
-          tags: 497617901838.dkr.ecr.ap-south-1.amazonaws.com/b22:v1
+
+      # - name: login to Amazon ECR
+      #   uses: aws-actions/amazon-ecr-login@v2
+
+      # - name: docker build and push
+      #   uses: docker/build-push-action@v4
+      #   with:
+      #     context: .
+      #     push: true
+      #     tags: 497617901838.dkr.ecr.ap-south-1.amazonaws.com/b22:v1
 
 
 
